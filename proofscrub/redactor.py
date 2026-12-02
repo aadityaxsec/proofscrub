@@ -111,10 +111,6 @@ PATTERNS = (
         re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b"),
     ),
     Pattern(
-        "bearer",
-        re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._~+/-]+=*"),
-    ),
-    Pattern(
         "header",
         re.compile(
             r"(?im)^(?P<name>Authorization|Proxy-Authorization|Cookie|Set-Cookie|X-CSRF-Token|X-XSRF-Token)"
@@ -122,11 +118,17 @@ PATTERNS = (
         ),
     ),
     Pattern(
+        # Tokens are long; requiring 20 characters keeps prose like "bearer tokens"
+        # out of the net while still matching every real bearer value.
+        "bearer",
+        re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._~+/-]{20,}=*"),
+    ),
+    Pattern(
         "credential",
         re.compile(
             r"(?i)\b(?P<name>api[_-]?key|apikey|access[_-]?token|refresh[_-]?token|id[_-]?token|token|"
             r"client[_-]?secret|password|passwd|pwd|secret|session[_-]?id)"
-            r"(?P<sep>\s*[:=]\s*)(?P<quote>[\"']?)(?P<value>[^\s\"'&,;}\]]+)"
+            r"(?P<sep>\s*[:=]\s*)(?P<quote>[\"']?)(?P<value>[^\s\"'&,;}\]`]+)"
         ),
     ),
     Pattern(

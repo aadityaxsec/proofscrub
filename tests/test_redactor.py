@@ -28,6 +28,15 @@ class TextRedactionTests(unittest.TestCase):
         self.assertNotIn("zzz", out)
         self.assertIn("state=1", out)
 
+    def test_prose_mention_of_bearer_is_not_redacted(self):
+        line = "The report mentions bearer tokens and cookie headers."
+        self.assertEqual(self.redactor.redact_text(line), line)
+
+    def test_bearer_value_in_body_is_redacted(self):
+        out = self.redactor.redact_text('"auth": "Bearer 0123456789abcdefghijKLMNOP"')
+        self.assertNotIn("0123456789abcdefghijKLMNOP", out)
+        self.assertIn("<REDACTED:bearer:", out)
+
     def test_cookie_header_keeps_name(self):
         out = self.redactor.redact_text("Cookie: session=abc123; theme=dark")
         self.assertIn("Cookie:", out)
