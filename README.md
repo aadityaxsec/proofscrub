@@ -1,5 +1,9 @@
 # proofscrub
 
+[![ci](https://github.com/aadityaxsec/proofscrub/actions/workflows/ci.yml/badge.svg)](https://github.com/aadityaxsec/proofscrub/actions/workflows/ci.yml)
+[![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](https://github.com/aadityaxsec/proofscrub)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Redact secrets and PII from security evidence before you attach it to a report.
 
 Bug bounty and red-team work produces raw evidence: HAR exports, Burp XML, JSON
