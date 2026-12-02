@@ -18,6 +18,16 @@ class TextRedactionTests(unittest.TestCase):
         out = self.redactor.redact_text(f"token={token}")
         self.assertNotIn(token, out)
 
+    def test_url_query_token_is_redacted(self):
+        out = self.redactor.redact_text("GET https://api.example.com/v1/me?token=abc123secret")
+        self.assertNotIn("abc123secret", out)
+        self.assertIn("token=<REDACTED:", out)
+
+    def test_url_query_access_token_is_redacted(self):
+        out = self.redactor.redact_text("https://api.example.com/cb?access_token=zzz&state=1")
+        self.assertNotIn("zzz", out)
+        self.assertIn("state=1", out)
+
     def test_cookie_header_keeps_name(self):
         out = self.redactor.redact_text("Cookie: session=abc123; theme=dark")
         self.assertIn("Cookie:", out)

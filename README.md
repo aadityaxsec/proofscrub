@@ -38,6 +38,9 @@ Requires Python 3.10+. Nothing else.
 # One file, output to a new path
 proofscrub capture.har -o capture.clean.har
 
+# Try it with the synthetic capture in examples/
+proofscrub examples/sample.har -o /tmp/clean.har
+
 # Format guessed from suffix; override it when it isn't
 proofscrub evidence.bin --format xml -o evidence.clean.xml
 

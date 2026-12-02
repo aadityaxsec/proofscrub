@@ -124,7 +124,7 @@ PATTERNS = (
     Pattern(
         "credential",
         re.compile(
-            r"(?i)\b(?P<name>api[_-]?key|apikey|access[_-]?token|refresh[_-]?token|id[_-]?token|"
+            r"(?i)\b(?P<name>api[_-]?key|apikey|access[_-]?token|refresh[_-]?token|id[_-]?token|token|"
             r"client[_-]?secret|password|passwd|pwd|secret|session[_-]?id)"
             r"(?P<sep>\s*[:=]\s*)(?P<quote>[\"']?)(?P<value>[^\s\"'&,;}\]]+)"
         ),
